@@ -1,0 +1,10 @@
+@import "../signup/Signup.css";
+
+/* Login-specific styling */
+.auth-card {
+  max-width: 400px;
+}
+
+.auth-heading {
+  margin-bottom: 32px;
+}

@@ -1,0 +1,848 @@
+.chat-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% -20%, #20252d 0, #0b0d10 45%);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.chat-header {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: rgba(11, 13, 16, 0.7);
+  backdrop-filter: blur(15px);
+
+  position: relative;
+  z-index: 10;
+}
+
+.chat-header h2 {
+  margin: 0;
+
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* =========================
+   MESSAGES
+========================= */
+
+.messages {
+  flex: 1;
+
+  width: 100%;
+  max-width: 900px;
+
+  margin: 0 auto;
+
+  overflow-y: auto;
+
+  padding: 35px 20px 160px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+
+.messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+/* =========================
+   MESSAGE ROW
+========================= */
+
+.message-row {
+  width: 100%;
+
+  display: flex;
+
+  margin-bottom: 28px;
+}
+
+.human-row {
+  justify-content: flex-end;
+}
+
+.ai-row {
+  justify-content: flex-start;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message {
+  max-width: 75%;
+
+  padding: 13px 17px;
+
+  font-size: 15px;
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+
+  overflow-wrap: break-word;
+}
+
+/* human */
+
+.human-row .message {
+  color: #fff;
+
+  background: linear-gradient(135deg, #343a40, #24282d);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 18px 18px 5px 18px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* ai */
+
+.ai-row .message {
+  max-width: 85%;
+
+  padding-left: 0;
+
+  color: #e6e6e6;
+}
+
+/* =========================
+   WELCOME
+========================= */
+
+.welcome {
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-top: -100px;
+}
+
+.ai-logo {
+  width: 65px;
+  height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: linear-gradient(135deg, #ffffff, #8f969e);
+
+  color: #0b0d10;
+
+  font-size: 30px;
+
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.12);
+}
+
+.welcome h1 {
+  margin: 25px 0 8px;
+
+  font-size: 30px;
+  font-weight: 500;
+
+  background: linear-gradient(90deg, #ffffff, #8f969e);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.welcome p {
+  margin: 0;
+
+  color: #777;
+
+  font-size: 14px;
+}
+
+/* =========================
+   INPUT AREA
+========================= */
+
+.input-wrapper {
+  position: fixed;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  padding: 25px 20px 18px;
+
+  background: linear-gradient(transparent, #0b0d10 35%);
+}
+
+/* =========================
+   INPUT BOX
+========================= */
+
+.input-box {
+  width: 100%;
+  max-width: 850px;
+
+  min-height: 62px;
+
+  margin: auto;
+
+  display: flex;
+  align-items: flex-end;
+
+  padding: 8px;
+
+  background: rgba(25, 28, 32, 0.9);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  border-radius: 20px;
+
+  backdrop-filter: blur(20px);
+
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+
+  transition: 0.2s ease;
+}
+
+.input-box:focus-within {
+  border-color: rgba(255, 255, 255, 0.25);
+
+  box-shadow: 0 10px 45px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================
+   TEXTAREA
+========================= */
+
+.input-box textarea {
+  flex: 1;
+
+  border: none;
+  outline: none;
+
+  resize: none;
+
+  padding: 12px;
+
+  font-family: inherit;
+
+  font-size: 15px;
+
+  line-height: 1.5;
+
+  color: #fff;
+
+  background: transparent;
+
+  max-height: 160px;
+}
+
+.input-box textarea::placeholder {
+  color: #777;
+}
+
+/* =========================
+   SEND BUTTON
+========================= */
+
+.input-box button {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  border-radius: 13px;
+
+  background: #eeeeee;
+
+  color: #111;
+
+  font-size: 21px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+.input-box button:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  background: #ffffff;
+}
+
+.input-box button:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.input-box button:disabled {
+  background: #30343a;
+
+  color: #666;
+
+  cursor: not-allowed;
+}
+
+/* =========================
+   DISCLAIMER
+========================= */
+
+.input-wrapper p {
+  margin: 10px 0 0;
+
+  text-align: center;
+
+  color: #555;
+
+  font-size: 11px;
+}
+
+/* =========================
+   TYPING INDICATOR
+========================= */
+
+.typing {
+  display: flex;
+
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 15px 0;
+}
+
+.typing span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #888;
+
+  animation: typing 1.2s infinite;
+}
+
+.typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing {
+  0% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+}
+
+/* =================================
+   AI RESPONSE MARKDOWN
+================================= */
+
+.ai-row .message {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #e5e5e5;
+}
+
+/* Paragraph */
+
+.ai-row .message p {
+  margin: 0 0 16px;
+}
+
+.ai-row .message p:last-child {
+  margin-bottom: 0;
+}
+
+/* Headings */
+
+.ai-row .message h1,
+.ai-row .message h2,
+.ai-row .message h3,
+.ai-row .message h4 {
+  color: #ffffff;
+
+  margin-top: 24px;
+  margin-bottom: 12px;
+
+  line-height: 1.3;
+}
+
+.ai-row .message h1 {
+  font-size: 24px;
+}
+
+.ai-row .message h2 {
+  font-size: 21px;
+}
+
+.ai-row .message h3 {
+  font-size: 18px;
+}
+
+.ai-row .message h4 {
+  font-size: 16px;
+}
+
+/* Bold */
+
+.ai-row .message strong {
+  color: #ffffff;
+  font-weight: 650;
+}
+
+/* Lists */
+
+.ai-row .message ul,
+.ai-row .message ol {
+  margin: 12px 0 18px;
+
+  padding-left: 25px;
+}
+
+.ai-row .message li {
+  margin: 6px 0;
+}
+
+/* Nested lists */
+
+.ai-row .message li > ul,
+.ai-row .message li > ol {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+/* Links */
+
+.ai-row .message a {
+  color: #8ab4ff;
+
+  text-decoration: none;
+
+  border-bottom: 1px solid transparent;
+}
+
+.ai-row .message a:hover {
+  border-bottom-color: #8ab4ff;
+}
+
+/* =================================
+   INLINE CODE
+================================= */
+
+.inline-code {
+  padding: 3px 6px;
+
+  border-radius: 5px;
+
+  background: #1b1e23;
+
+  border: 1px solid #30343a;
+
+  color: #f1f1f1;
+
+  font-family: "Fira Code", "Consolas", monospace;
+
+  font-size: 13px;
+}
+
+/* =================================
+   CODE BLOCK
+================================= */
+
+.code-block {
+  margin: 18px 0;
+
+  padding: 16px;
+
+  overflow-x: auto;
+
+  border-radius: 10px;
+
+  background: #15171a;
+
+  border: 1px solid #2b2f35;
+
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+}
+
+.code-block code {
+  display: block;
+
+  font-family: "Fira Code", "Cascadia Code", "Consolas", monospace;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  color: #e6e6e6;
+
+  white-space: pre;
+}
+
+/* =================================
+   BLOCKQUOTE
+================================= */
+
+.ai-row .message blockquote {
+  margin: 16px 0;
+
+  padding: 10px 15px;
+
+  border-left: 3px solid #777;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  color: #aaa;
+}
+
+/* =================================
+   HORIZONTAL LINE
+================================= */
+
+.ai-row .message hr {
+  border: none;
+
+  border-top: 1px solid #333;
+
+  margin: 24px 0;
+}
+
+/* =================================
+   TABLE
+================================= */
+
+.ai-row .message table {
+  width: 100%;
+
+  margin: 18px 0;
+
+  border-collapse: collapse;
+
+  overflow: hidden;
+
+  border: 1px solid #30343a;
+
+  border-radius: 8px;
+}
+
+.ai-row .message th,
+.ai-row .message td {
+  padding: 10px 13px;
+
+  text-align: left;
+
+  border: 1px solid #30343a;
+}
+
+.ai-row .message th {
+  background: #202329;
+
+  color: #ffffff;
+
+  font-weight: 600;
+}
+
+.ai-row .message td {
+  background: #15171a;
+
+  color: #ddd;
+}
+
+/* =================================
+   CODE BLOCK MOBILE
+================================= */
+
+@media (max-width: 768px) {
+  .ai-row .message {
+    font-size: 14px;
+  }
+
+  .code-block {
+    margin-left: -5px;
+    margin-right: -5px;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+  }
+
+  .ai-row .message table {
+    display: block;
+
+    overflow-x: auto;
+
+    white-space: nowrap;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+  .chat-header {
+    height: 58px;
+  }
+
+  .messages {
+    padding: 25px 14px 150px;
+  }
+
+  .message {
+    max-width: 85%;
+  }
+
+  .ai-row .message {
+    max-width: 92%;
+  }
+
+  .input-wrapper {
+    padding: 15px 12px;
+  }
+
+  .input-box {
+    min-height: 58px;
+
+    border-radius: 17px;
+  }
+
+  .welcome h1 {
+    font-size: 24px;
+  }
+
+  .ai-logo {
+    width: 55px;
+    height: 55px;
+
+    font-size: 25px;
+  }
+}
+
+/* ===== Scoped base (replaces the global * and body rules) ===== */
+.chat-container,
+.chat-container * {
+  box-sizing: border-box;
+}
+
+.chat-container {
+  height: 100%; /* fill the panel, not the viewport */
+  min-height: 0;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #f5f5f5;
+  background: radial-gradient(circle at 50% -20%, #20252d 0, #0b0d10 45%);
+}
+
+/* ===== Header ===== */
+.chat-header {
+  height: 54px;
+  flex-shrink: 0;
+}
+
+.chat-close {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #aaa;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.chat-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* ===== Messages ===== */
+.messages {
+  flex: 1;
+  min-height: 0;
+  max-width: none;
+  padding: 20px 16px; /* no more 160px bottom gap */
+}
+
+.message {
+  max-width: 88%;
+  min-width: 0;
+  padding: 11px 14px;
+  font-size: 14px;
+}
+
+.ai-row .message {
+  max-width: 100%;
+  white-space: normal; /* markdown handles its own spacing */
+}
+
+.welcome {
+  margin-top: 0;
+  padding: 20px 0;
+}
+
+.welcome h1 {
+  font-size: 22px;
+  text-align: center;
+}
+
+/* wide tables / code scroll inside the panel instead of stretching it */
+.ai-row .message table {
+  display: block;
+  overflow-x: auto;
+}
+
+/* ===== Input: sits at the bottom of the panel, not the screen ===== */
+.input-wrapper {
+  position: static;
+  flex-shrink: 0;
+  padding: 10px 12px 12px;
+  background: #0b0d10;
+}
+
+.input-box {
+  max-width: none;
+  min-height: 52px;
+  border-radius: 16px;
+}
+
+.input-wrapper p {
+  margin-top: 8px;
+}
+
+/* ===== Tables ===== */
+.table-wrapper {
+  width: 100%;
+  margin: 14px 0;
+  overflow-x: auto;
+  border: 1px solid #30343a;
+  border-radius: 10px;
+  background: #15171a;
+
+  scrollbar-width: thin;
+  scrollbar-color: #444 transparent;
+}
+
+.table-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 10px;
+}
+
+.ai-row .message table {
+  display: table; /* cancel the old display:block */
+  width: max-content; /* table takes the width its content needs */
+  min-width: 100%; /* but never smaller than the panel */
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  border-collapse: collapse;
+  white-space: normal;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ai-row .message th,
+.ai-row .message td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border: none;
+  border-bottom: 1px solid #2b2f35;
+  border-right: 1px solid #2b2f35;
+  min-width: 110px; /* stops one-letter-per-line wrapping */
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.ai-row .message th:last-child,
+.ai-row .message td:last-child {
+  border-right: none;
+}
+
+.ai-row .message tr:last-child td {
+  border-bottom: none;
+}
+
+.ai-row .message th {
+  background: #202329;
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap; /* headers stay on one line */
+}
+
+.ai-row .message td {
+  background: transparent;
+  color: #ddd;
+}
+
+.ai-row .message tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* narrow "#" column */
+.ai-row .message th:first-child,
+.ai-row .message td:first-child {
+  min-width: 40px;
+  width: 40px;
+  text-align: center;
+}
+
+/* wide columns for question and options text */
+.ai-row .message th:nth-child(2),
+.ai-row .message td:nth-child(2),
+.ai-row .message th:nth-child(3),
+.ai-row .message td:nth-child(3) {
+  min-width: 190px;
+}

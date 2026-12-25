@@ -1,0 +1,7 @@
+Backend/uploaded_files
+Backend/chroma_db
+Backend/venv
+Backend/.env
+
+Frontend/node_modules
+Frontend/.env

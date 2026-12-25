@@ -1,0 +1,595 @@
+/* PdfSummary.css */
+
+.pdf-page-summary {
+  min-height: 100vh;
+  padding: 48px 24px;
+  background:
+    radial-gradient(ellipse at top left, #eef2ff 0%, transparent 38%), #f6f7fb;
+  color: #1e293b;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.pdf-page-summary *,
+.pdf-page-summary *::before,
+.pdf-page-summary *::after {
+  box-sizing: border-box;
+}
+
+/* Main container */
+
+.pdf-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 42px;
+  border: 1px solid #e8eaf2;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 15px 45px rgba(31, 41, 85, 0.07);
+}
+
+/* Page heading */
+
+.pdf-container h1 {
+  margin: 0;
+  color: #20243a;
+  text-align: center;
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.pdf-container .subtitle {
+  max-width: 520px;
+  margin: 12px auto 34px;
+  color: #7b8195;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Upload section */
+
+.upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 38px 24px;
+  border: 2px dashed #c8c9f5;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #fafaff, #f6f7ff);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.upload-box:hover {
+  border-color: #8171e8;
+  background: #f7f6ff;
+}
+
+.upload-box input[type="file"] {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  padding: 12px;
+  border: 1px solid #e0e3ef;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #596176;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.upload-box input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 9px 13px;
+  border: none;
+  border-radius: 7px;
+  background: #eeebff;
+  color: #6248c5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.upload-box input[type="file"]::file-selector-button:hover {
+  background: #dfd9ff;
+}
+
+/* Selected file */
+
+.file-name {
+  width: 100%;
+  max-width: 420px;
+  margin: 0;
+  padding: 12px 15px;
+  overflow-wrap: anywhere;
+  border: 1px solid #d8f0e4;
+  border-radius: 9px;
+  background: #f0fdf6;
+  color: #287452;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.file-name strong {
+  color: #176343;
+}
+
+/* Upload button */
+
+.upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 210px;
+  padding: 13px 22px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6d5ce7, #5545c6);
+  box-shadow: 0 5px 14px rgba(91, 72, 198, 0.18);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.upload-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(91, 72, 198, 0.28);
+}
+
+.upload-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.upload-btn:focus-visible {
+  outline: 3px solid #c4b5fd;
+  outline-offset: 4px;
+}
+
+.upload-btn:disabled {
+  box-shadow: none;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Error message */
+
+.pdf-page-summary .error {
+  margin: 22px 0 0;
+  padding: 14px 16px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fff1f2;
+  color: #b42332;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* Summary result */
+
+.summary-box {
+  margin-top: 34px;
+  padding: 28px;
+  border: 1px solid #e4e7f0;
+  border-radius: 16px;
+  background: #ffffff;
+  animation: summary-appear 0.35s ease both;
+}
+
+.summary-box h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #eceef5;
+  color: #292d45;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.summary-content {
+  color: #4b5568;
+  font-size: 14px;
+  line-height: 1.95;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Subtle animation */
+
+@keyframes summary-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  .pdf-page-summary {
+    padding: 30px 18px;
+  }
+
+  .pdf-container {
+    padding: 30px 24px;
+    border-radius: 17px;
+  }
+
+  .upload-box {
+    padding: 28px 18px;
+  }
+
+  .summary-box {
+    padding: 23px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .pdf-page-summary {
+    padding: 18px 12px;
+  }
+
+  .pdf-container {
+    padding: 25px 16px;
+    border-radius: 14px;
+  }
+
+  .pdf-container h1 {
+    font-size: 27px;
+  }
+
+  .pdf-container .subtitle {
+    margin-bottom: 25px;
+    font-size: 13px;
+  }
+
+  .upload-box {
+    gap: 15px;
+    padding: 22px 12px;
+  }
+
+  .upload-box input[type="file"] {
+    font-size: 11px;
+  }
+
+  .upload-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    font-size: 13px;
+  }
+
+  .summary-box {
+    margin-top: 24px;
+    padding: 18px 15px;
+  }
+
+  .summary-box h2 {
+    font-size: 19px;
+  }
+
+  .summary-content {
+    font-size: 13px;
+    line-height: 1.85;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .pdf-page-summary *,
+  .pdf-page-summary *::before,
+  .pdf-page-summary *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* AI Summary Report */
+
+.summary-report {
+  margin-top: 36px;
+  overflow: hidden;
+  border: 1px solid #e4e7f0;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(31, 41, 85, 0.06);
+  animation: summary-appear 0.35s ease both;
+}
+
+.summary-report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 26px;
+  border-bottom: 1px solid #eceef5;
+  background: linear-gradient(135deg, #faf9ff, #ffffff);
+}
+
+.summary-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.summary-file-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 1px solid #e5ddff;
+  border-radius: 13px;
+  background: #f0ebff;
+  color: #7052d9;
+}
+
+.summary-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #7964c8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.summary-title-group h2 {
+  margin: 0;
+  color: #242640;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.summary-title-group p {
+  margin: 6px 0 0;
+  color: #8a8ea2;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.summary-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 10px 13px;
+  border: 1px solid #e1e3ee;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #4e536b;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.summary-copy-btn:hover {
+  border-color: #c9bdfb;
+  background: #f7f5ff;
+  color: #654bc9;
+}
+
+.summary-copy-btn:focus-visible {
+  outline: 3px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+/* Summary content */
+
+.summary-report-body {
+  padding: 28px 32px;
+  color: #485166;
+  font-size: 14px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.summary-report-body > :first-child {
+  margin-top: 0;
+}
+
+.summary-report-body > :last-child {
+  margin-bottom: 0;
+}
+
+.summary-report-body h1,
+.summary-report-body h2,
+.summary-report-body h3,
+.summary-report-body h4 {
+  margin: 28px 0 12px;
+  color: #292d45;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.summary-report-body h1 {
+  font-size: 25px;
+}
+
+.summary-report-body h2 {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eceef5;
+  font-size: 21px;
+}
+
+.summary-report-body h3 {
+  font-size: 17px;
+}
+
+.summary-report-body h4 {
+  font-size: 15px;
+}
+
+.summary-report-body p {
+  margin: 12px 0;
+}
+
+.summary-report-body strong {
+  color: #292d45;
+  font-weight: 750;
+}
+
+.summary-report-body ul,
+.summary-report-body ol {
+  margin: 14px 0;
+  padding-left: 25px;
+}
+
+.summary-report-body li {
+  margin: 8px 0;
+  padding-left: 4px;
+}
+
+.summary-report-body li::marker {
+  color: #8067df;
+}
+
+.summary-report-body blockquote {
+  margin: 20px 0;
+  padding: 14px 18px;
+  border-left: 4px solid #8b76e8;
+  border-radius: 0 9px 9px 0;
+  background: #f7f5ff;
+  color: #5b5678;
+}
+
+.summary-report-body table {
+  display: block;
+  width: 100%;
+  margin: 20px 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.summary-report-body th,
+.summary-report-body td {
+  min-width: 100px;
+  padding: 12px 14px;
+  border: 1px solid #e6e8f0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.summary-report-body th {
+  background: #f5f3ff;
+  color: #51448e;
+  font-weight: 750;
+}
+
+.summary-report-body tr:nth-child(even) td {
+  background: #fafbff;
+}
+
+.summary-report-body code {
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #f1effa;
+  color: #654bc9;
+  font-size: 0.9em;
+}
+
+.summary-report-body pre {
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid #e5e7f0;
+  border-radius: 10px;
+  background: #f8f9fc;
+}
+
+.summary-report-body pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.summary-report-body a {
+  color: #6550bd;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Report footer */
+
+.summary-report-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 15px 26px;
+  border-top: 1px solid #e7f3eb;
+  background: #f4fbf6;
+  color: #32805b;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.summary-report-footer svg {
+  flex-shrink: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .summary-report-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .summary-title-group h2 {
+    font-size: 18px;
+  }
+
+  .summary-report-body {
+    padding: 22px 19px;
+    font-size: 13px;
+  }
+
+  .summary-report-body h1 {
+    font-size: 22px;
+  }
+
+  .summary-report-body h2 {
+    font-size: 19px;
+  }
+
+  .summary-report-footer {
+    padding: 14px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summary-report {
+    animation: none;
+  }
+}
